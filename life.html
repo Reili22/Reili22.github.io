@@ -4,110 +4,82 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Life — Rei Li</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@400;600;700&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261218" />
+  <meta name="description" content="Food miniatures handmade from polymer clay, UV resin, and resin clay by Rei Li." />
+  <link rel="stylesheet" href="style.css?v=20261219" />
   <style>
-    :root {
-      --dark: #000; --primary: #E3B26E; --accent: #7a5a32;
-      --light: #1a1712; --warm: #DFA89A; --text: #EBCFA6; --muted: #C9A77C;
-      --gold: linear-gradient(100deg, #b9783a 10%, #f4d39b 32%, #fff4dc 42%, #e6aa5c 55%, #b9783a 80%);
-    }
-    body {
-      background: #080706 radial-gradient(ellipse 90% 50% at 50% -8%, rgba(214, 140, 60, 0.20), transparent 70%) no-repeat;
-      background-attachment: fixed;
-    }
-    footer { border-top: 1px solid rgba(227, 178, 110, 0.18); }
+    /* ── Life page: light pink, solid content, Times New Roman throughout ── */
+    .life-head { padding: 112px 0 36px; text-align: center; }
+    .life-head h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 700; line-height: 1.05; color: var(--ink); }
+    .life-head p { max-width: 640px; margin: 16px auto 0; font-size: 19px; line-height: 1.6; color: var(--ink); }
+    .site section.life-band { padding: 72px 0; }
+    .site .life-band .title { margin-bottom: 20px; }
+    .life-lead { max-width: 680px; margin: 0 auto; text-align: center; font-size: 18px; line-height: 1.75; color: var(--ink); }
 
-    /* twinkling star field */
-    .sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-    .sky::before, .sky::after {
-      content: ''; position: absolute; inset: 0;
-      background-repeat: no-repeat;
-      animation: twinkle 3.6s ease-in-out infinite alternate;
+    /* carousel: user-driven only (arrows, swipe, keyboard); no autoplay */
+    .carousel { position: relative; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    .car-track {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      border-radius: 24px; background: #2a1a20; scrollbar-width: none; overscroll-behavior-x: contain;
     }
-    .sky::before {
-      background-image:
-        radial-gradient(1.6px 1.6px at 8% 14%, #fff6e0, transparent),
-        radial-gradient(1.2px 1.2px at 22% 62%, #f4d39b, transparent),
-        radial-gradient(2px 2px at 35% 28%, #fff, transparent),
-        radial-gradient(1.2px 1.2px at 48% 82%, #f4d39b, transparent),
-        radial-gradient(1.6px 1.6px at 63% 9%, #fff6e0, transparent),
-        radial-gradient(1.2px 1.2px at 77% 46%, #fff, transparent),
-        radial-gradient(2px 2px at 91% 24%, #f4d39b, transparent),
-        radial-gradient(1.2px 1.2px at 86% 74%, #fff6e0, transparent),
-        radial-gradient(1.6px 1.6px at 4% 88%, #f4d39b, transparent);
+    .car-track::-webkit-scrollbar { display: none; }
+    .car-track:focus-visible { outline: 3px solid var(--theme); outline-offset: 4px; }
+    .car-slide { position: relative; flex: 0 0 100%; height: clamp(420px, 68vh, 620px); scroll-snap-align: center; scroll-snap-stop: always; }
+    .car-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .car-slide::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.35); }
+    .car-caption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0 92px 40px; color: #fff; text-align: left; }
+    .car-caption h2 { max-width: 640px; font-size: clamp(28px, 4vw, 44px); font-weight: 700; line-height: 1.12; color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35); }
+    .car-caption p { margin-top: 8px; font-size: 18px; color: #fff; }
+    .site main a.car-btn {
+      display: inline-flex; align-items: center; height: 40px; margin-top: 18px; padding: 0 22px; border-radius: 999px;
+      background: #fff; color: #1d1d1f; font-size: 16px; font-weight: 700;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out;
     }
-    .sky::after {
-      animation-delay: -1.8s;
-      background-image:
-        radial-gradient(1.2px 1.2px at 15% 38%, #fff, transparent),
-        radial-gradient(1.8px 1.8px at 29% 6%, #f4d39b, transparent),
-        radial-gradient(1.2px 1.2px at 42% 54%, #fff6e0, transparent),
-        radial-gradient(1.6px 1.6px at 56% 36%, #fff, transparent),
-        radial-gradient(1.2px 1.2px at 69% 68%, #f4d39b, transparent),
-        radial-gradient(1.8px 1.8px at 82% 12%, #fff6e0, transparent),
-        radial-gradient(1.2px 1.2px at 95% 58%, #fff, transparent),
-        radial-gradient(1.6px 1.6px at 60% 92%, #fff6e0, transparent);
+    .site main a.car-btn:hover { text-decoration: none; transform: translateY(-2px); background: color-mix(in srgb, #fff 92%, #000); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+    .car-arrow {
+      position: absolute; top: 50%; z-index: 2; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%;
+      display: grid; place-items: center; border: 1px solid rgba(0, 0, 0, 0.12); background: rgba(255, 255, 255, 0.78);
+      color: #1d1d1f; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out, opacity 0.15s ease-out;
     }
-    @keyframes twinkle { from { opacity: 0.25; } to { opacity: 1; } }
-    main { position: relative; z-index: 1; }
-
-    main { font-family: 'Nunito', 'Segoe UI', sans-serif; }
-    main h1, main h2 { font-family: 'Dancing Script', cursive; }
-    main { color: var(--text); }
-    section { border-bottom-color: rgba(227, 178, 110, 0.14); }
-    section h2 { text-transform: none; letter-spacing: 0; font-weight: 700; border-bottom: 1px solid rgba(227, 178, 110, 0.35); }
-    .page-header { border-bottom: 1px solid rgba(227, 178, 110, 0.35); position: relative; }
-    .page-header, section h2 { text-align: center; }
-
-    /* shimmering gold headings */
-    main .page-header h1, main section h2 {
-      background: var(--gold); background-size: 220% auto;
-      -webkit-background-clip: text; background-clip: text;
-      color: transparent; -webkit-text-fill-color: transparent;
-      animation: shine 7s linear infinite;
+    .car-arrow svg { width: 20px; height: 20px; }
+    .car-prev { left: 40px; }
+    .car-next { right: 40px; }
+    .car-arrow:hover { transform: translateY(-2px); background: rgba(235, 235, 237, 0.9); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); }
+    .car-arrow:disabled { opacity: 0.35; cursor: default; transform: none; }
+    .car-arrow:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .car-count {
+      position: absolute; right: 40px; bottom: 18px; z-index: 2; padding: 4px 12px; border-radius: 999px;
+      background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
     }
-    @keyframes shine { to { background-position: -220% center; } }
-    .page-header h1 { font-size: 52px; display: inline-block; padding: 0 8px; }
-    section h2 { font-size: 32px; }
 
-    /* sparkles beside the title */
-    .spark { display: inline-block; color: #f4d39b; font-size: 22px; vertical-align: 18px; animation: sparkle 2.4s ease-in-out infinite; text-shadow: 0 0 10px rgba(244, 211, 155, 0.8); }
-    .spark.s2 { font-size: 14px; vertical-align: 34px; animation-delay: -1.2s; }
-    @keyframes sparkle { 0%, 100% { opacity: 0.3; transform: scale(0.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+    /* story */
+    .story-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: center; max-width: 920px; margin: 0 auto; }
+    .story-grid p { font-size: 18px; line-height: 1.75; color: var(--ink); }
+    .story-grid p + p { margin-top: 16px; }
+    .stat-card { padding: 36px 28px; border-radius: 22px; background: #fff; text-align: center; box-shadow: 0 10px 30px rgba(184, 58, 110, 0.12); }
+    .stat-card b { display: block; font-size: 56px; line-height: 1; color: var(--theme); }
+    .stat-card span { display: block; margin-top: 10px; font-size: 17px; color: var(--ink); }
 
-    .life-intro { max-width: 680px; font-size: 18px; line-height: 1.85; letter-spacing: 0.01em; margin-left: auto; margin-right: auto; text-align: center; color: var(--text); }
-    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 22px; }
+    /* galleries */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
     .gallery-featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery-card { padding: 10px 10px 18px; border-radius: 18px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); }
     .gallery-photo {
-      display: block; background: #12100d; border-radius: 6px; overflow: hidden;
-      border: 1px solid rgba(227, 178, 110, 0.22);
-      cursor: pointer;
-      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out, background-color 0.15s ease-out;
+      display: block; overflow: hidden; border-radius: 12px; background: #fff; cursor: pointer;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out;
     }
-    .gallery-photo:hover { transform: translateY(-2px); background-color: #0a0907; border-color: rgba(244, 211, 155, 0.6); box-shadow: 0 0 0 1px rgba(244, 211, 155, 0.15), 0 14px 36px rgba(0, 0, 0, 0.75), 0 6px 24px rgba(214, 140, 60, 0.22); }
-    .gallery-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; }
+    .gallery-photo:hover { transform: translateY(-2px); background-color: #ebebeb; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18); }
+    .gallery-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
     .gallery-featured img { aspect-ratio: 4 / 3; }
-    .gallery-photo:focus-visible { outline: 2px solid #f4d39b; outline-offset: 4px; }
-    figcaption { margin-top: 14px; font-size: 16px; line-height: 1.65; color: var(--muted); }
-    figcaption strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 25px; font-weight: 600; color: #F2D3A2; margin-bottom: 4px; letter-spacing: 0.01em; }
-    .gallery-hero { max-width: 560px; margin-left: auto; margin-right: auto; }
-    .gallery-hero .gallery-photo img { aspect-ratio: auto; }
-    .gallery-note { font-size: 15px; color: var(--muted); margin-top: 16px; text-align: center; }
-    .story p + p { margin-top: 18px; }
-    .story-stat { text-align: center; margin: 22px auto 20px; }
-    .story-stat b {
-      display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 32px; line-height: 1.1; font-weight: 700;
-      background: var(--gold); background-size: 220% auto;
-      -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
-      animation: shine 7s linear infinite;
-    }
-    .story-stat span { display: block; margin-top: 4px; font-size: 15px; letter-spacing: 0.02em; color: var(--muted); }
+    .gallery-photo:focus-visible { outline: 3px solid var(--theme); outline-offset: 3px; }
+    .gallery-card figcaption { margin-top: 14px; padding: 0 6px; font-size: 16px; line-height: 1.55; color: var(--ink); }
+    .gallery-card figcaption strong { display: block; margin-bottom: 2px; font-size: 21px; color: var(--ink); }
+    .gallery-note { margin-top: 18px; text-align: center; font-size: 15px; color: var(--ink); }
 
-    /* ── Unboxing: drag the ribbon, the lid turns on its back hinge ── */
-    .unbox { --w: 300px; --h: 190px; --d: 220px; --s: 34px; --a: 0deg; --t: 0; --scale: 1; margin-top: 28px; text-align: center; }
+    /* unboxing: drag the ribbon, the lid turns on its back hinge */
+    .unbox { --w: 300px; --h: 190px; --d: 220px; --s: 34px; --a: 0deg; --t: 0; --scale: 1;
+      --gold: linear-gradient(100deg, #b9783a 10%, #f4d39b 32%, #fff4dc 42%, #e6aa5c 55%, #b9783a 80%);
+      margin-top: 12px; text-align: center; }
     .unbox-stage { height: 580px; perspective: 1400px; perspective-origin: 50% 10%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 80px; user-select: none; -webkit-user-select: none; }
     .box3d { position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; transform: scale(var(--scale)) rotateX(-18deg) rotateY(-24deg); }
     .bface, .product { position: absolute; left: 50%; top: 50%; }
@@ -120,12 +92,10 @@
     .b-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
     .b-bottom, .b-glow, .b-shadow { width: var(--w); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--w) / -2); }
     .b-bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); background: #060504; }
-    .b-shadow { border: 0; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.85), transparent); transform: rotateX(-90deg) translateZ(calc(var(--h) / 2 + 2px)) scale(1.45); }
+    .b-shadow { border: 0; background: radial-gradient(closest-side, rgba(90, 20, 50, 0.45), transparent); transform: rotateX(-90deg) translateZ(calc(var(--h) / 2 + 2px)) scale(1.45); }
     .b-glow { border: 0; background: radial-gradient(closest-side, rgba(244, 211, 155, 0.55), transparent); opacity: var(--t); transform: rotateX(-90deg) translateZ(calc(var(--h) / -2 + 6px)); pointer-events: none; }
     .ribbon { position: absolute; left: 50%; top: 0; bottom: 0; width: 34px; margin-left: -17px; background: var(--gold); background-size: 220% auto; opacity: 0.9; }
-    .box-label { position: absolute; left: 0; right: 0; bottom: 18px; font-family: 'Dancing Script', cursive; font-size: 24px; color: #f4d39b; text-shadow: 0 1px 6px #000; }
-    .b-front .box-label { background: linear-gradient(to right, transparent, #0b0907 30%, #0b0907 70%, transparent); }
-
+    .box-label { position: absolute; left: 0; right: 0; bottom: 18px; font-style: italic; font-size: 22px; color: #f4d39b; background: linear-gradient(to right, transparent, #0b0907 30%, #0b0907 70%, transparent); }
     .lid { position: absolute; left: 50%; top: 50%; width: calc(var(--w) + 10px); height: 0; margin-left: calc(var(--w) / -2 - 5px); transform-style: preserve-3d; transform-origin: 0 0; transform: translate3d(0, calc(var(--h) / -2 - 1px), calc(var(--d) / -2 - 5px)) rotateX(var(--a)); }
     .lid-face { position: absolute; left: 0; top: 0; background: linear-gradient(160deg, #241e16, #0e0b08); border: 1px solid rgba(227, 178, 110, 0.6); }
     .lid-top { width: 100%; height: calc(var(--d) + 10px); transform-origin: 0 0; transform: rotateX(90deg); overflow: hidden; }
@@ -133,64 +103,92 @@
     .lid-front { transform: translateZ(calc(var(--d) + 10px)); }
     .lid-l, .lid-r { width: calc(var(--d) + 10px); height: var(--s); transform-origin: 0 0; transform: rotateY(-90deg); }
     .lid-r { left: 100%; }
-    .lid-front .ribbon { overflow: visible; }
-
     .tab {
       position: absolute; left: 50%; top: calc(100% - 2px); width: 46px; height: 70px; margin-left: -23px;
       border: 0; padding: 30px 0 0; cursor: grab; touch-action: none;
       background: var(--gold); background-size: 220% auto;
       clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
-      font: 700 11px 'Nunito', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #3a2610;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+      font: 700 11px var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: #3a2610;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+      transition: transform 0.15s ease-out, filter 0.15s ease-out;
     }
+    .tab:hover { transform: translateY(-2px); filter: brightness(0.92) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.6)); }
     .tab:active { cursor: grabbing; }
-    .tab:focus-visible { outline: 2px solid #fff4dc; outline-offset: 3px; }
-
+    .tab:focus-visible { outline: 3px solid var(--theme); outline-offset: 3px; }
     .product {
       width: 141px; height: 188px; margin: -94px 0 0 -70px; padding: 4px; border-radius: 3px;
-      background: var(--gold); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      background: var(--gold); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       transform: translate3d(0, 1px, 0);
       transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .product img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
     .unbox.is-open .product { transform: translate3d(0, -175px, 30px) scale(1.12); transition-duration: 0.9s; transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-
-    .unbox-info { max-width: 460px; margin: -8px auto 0; opacity: 0; transform: translateY(10px); transition: opacity 0.5s, transform 0.5s; }
-    .unbox.is-info .unbox-info { opacity: 1; transform: none; }
-    .unbox-info h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 600; color: #F2D3A2; }
-    .unbox-info ul { list-style: none; margin-top: 10px; font-size: 16px; line-height: 1.9; color: var(--text); }
-    .unbox-info li::before { content: '\2726'; margin-right: 10px; color: #f4d39b; font-size: 12px; }
-    .unbox-links { display: flex; justify-content: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
-    .unbox-links a { padding: 9px 20px; border-radius: 999px; border: 1px solid rgba(244, 211, 155, 0.6); color: #f4d39b; font-size: 15px; font-weight: 600; }
-    .unbox-links a:first-child { background: var(--gold); background-size: 220% auto; color: #2a1a08; border-color: transparent; }
-    .unbox-links a { display: inline-block; cursor: pointer; transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out; }
-    .unbox-links a:hover { text-decoration: none; transform: translateY(-2px); background-color: rgba(0, 0, 0, 0.08); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6); }
-    .unbox-links a:first-child:hover { background-image: linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08)), var(--gold); }
-    .unbox-toggle { margin-top: 26px; padding: 10px 24px; border-radius: 999px; border: 1px solid rgba(244, 211, 155, 0.6); background: transparent; color: #f4d39b; font: 600 15px 'Nunito', sans-serif; cursor: pointer; }
-    .unbox-toggle { transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out; }
-    .unbox-toggle:hover { transform: translateY(-2px); background-color: rgba(0, 0, 0, 0.08); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6); }
-    .tab { transition: transform 0.15s ease-out, filter 0.15s ease-out; }
-    .tab:hover { transform: translateY(-2px); filter: brightness(0.92) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.75)); }
     .unbox.is-info .product { cursor: pointer; transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; }
-    .unbox.is-info .product:hover { transform: translate3d(0, -177px, 30px) scale(1.12); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85); }
-    .unbox-toggle:focus-visible { outline: 2px solid #f4d39b; outline-offset: 3px; }
-    @media (max-width: 640px) {
+    .unbox.is-info .product:hover { transform: translate3d(0, -177px, 30px) scale(1.12); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6); }
+    .unbox-info { max-width: 460px; margin: -8px auto 0; padding: 24px 28px; border-radius: 20px; background: #fff; opacity: 0; transform: translateY(10px); transition: opacity 0.5s, transform 0.5s; }
+    .unbox.is-info .unbox-info { opacity: 1; transform: none; }
+    .unbox-info h3 { font-size: 28px; font-weight: 700; color: var(--ink); }
+    .unbox-info ul { list-style: none; margin-top: 10px; font-size: 17px; line-height: 1.9; color: var(--ink); }
+    .unbox-info li::before { content: '\2726'; margin-right: 10px; color: var(--theme); font-size: 12px; }
+    .unbox-links { display: flex; justify-content: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    .site main .unbox-links a {
+      display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 999px;
+      border: 1px solid var(--theme); color: var(--theme); background: #fff; font-size: 16px; font-weight: 700;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out;
+    }
+    .site main .unbox-links a:first-child { background: var(--theme); color: #fff; }
+    .site main .unbox-links a:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15); background: color-mix(in srgb, #fff 92%, #000); }
+    .site main .unbox-links a:first-child:hover { background: color-mix(in srgb, var(--theme) 92%, #000); }
+    .unbox-toggle {
+      margin-top: 22px; height: 40px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--theme);
+      background: #fff; color: var(--theme); font: 700 16px var(--sans); cursor: pointer;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out;
+    }
+    .unbox-toggle:hover { transform: translateY(-2px); background: color-mix(in srgb, #fff 92%, #000); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15); }
+    .unbox-toggle:focus-visible { outline: 3px solid var(--theme); outline-offset: 3px; }
+
+    .kicker.center { text-align: center; }
+    .site .life-band .kicker + .title { margin-top: 0; }
+    .swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 760px; margin: 28px auto 0; list-style: none; }
+    .swatches li { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: #fff; font-size: 16px; color: var(--ink); }
+    .swatches i { width: 16px; height: 16px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+    .swatches b { margin-right: 2px; }
+
+    .feature { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; max-width: 960px; margin: 0 auto; }
+    .feature + .feature { margin-top: 72px; }
+    .feature-flip .feature-media { order: 2; }
+    .feature-media { padding: 10px; border-radius: 20px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); }
+    .feature-media img { aspect-ratio: 4 / 3; }
+    .feature-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .feature-pair img { aspect-ratio: 3 / 4; }
+    .feature-text h3 { font-size: 32px; font-weight: 700; line-height: 1.15; color: var(--ink); }
+    .feature-text p { margin-top: 12px; font-size: 18px; line-height: 1.75; color: var(--ink); }
+    .feature-text cite { font-style: italic; }
+    .site main .feature-text a { color: var(--theme); text-decoration: underline; text-underline-offset: 3px; }
+    .feature { scroll-margin-top: 80px; }
+
+    @media (max-width: 760px) {
+      .feature, .feature-flip { grid-template-columns: 1fr; gap: 20px; }
+      .feature-flip .feature-media { order: 0; }
+      .car-caption { padding: 0 22px 64px; }
+      .car-arrow { top: auto; bottom: 14px; margin-top: 0; }
+      .car-prev { left: 34px; }
+      .car-next { left: 86px; right: auto; }
+      .car-count { right: 34px; bottom: 22px; }
+      .story-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
       .unbox { --scale: 0.8; }
       .unbox-stage { height: 490px; padding-bottom: 60px; }
-      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
-      .page-header h1 { font-size: 40px; }
     }
     @media (max-width: 420px) { .gallery-featured { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) {
-      .sky::before, .sky::after, .spark, main .page-header h1, main section h2, .story-stat b { animation: none; }
+      .car-track { scroll-behavior: auto; }
       .product, .unbox-info { transition: none; }
-      .gallery-photo:hover, .unbox-links a:hover, .unbox-toggle:hover, .tab:hover { transform: none; }
-      .sky::before, .sky::after { opacity: 0.7; }
+      .gallery-photo:hover, .car-btn:hover, .car-arrow:hover, .unbox-links a:hover, .unbox-toggle:hover, .tab:hover { transform: none; }
     }
   </style>
 </head>
-<body>
-<div class="sky" aria-hidden="true"></div>
+<body class="site page-life">
 
 <nav>
   <span class="nav-brand">Rei Li</span>
@@ -199,26 +197,93 @@
     <li><a href="publications.html">Publications</a></li>
     <li><a href="research.html">Research</a></li>
     <li><a href="life.html" class="active">Life</a></li>
+    <li><a class="nav-cta" href="mailto:xl5871@nyu.edu">Contact</a></li>
   </ul>
 </nav>
 
-<main class="page-wrapper">
-  <div class="page-header">
-    <span class="spark s2" aria-hidden="true">✦</span><span class="spark" aria-hidden="true">✦</span>
-    <h1>Life — Made by Hand</h1>
-    <span class="spark" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span>
+<main>
+
+  <header class="life-head">
+    <div class="wrap">
+      <span class="kicker">Life · Made by Hand</span>
+      <h1>Food Miniatures</h1>
+      <p>Away from circuits and code, I shape tiny cakes, colorful tarts, and miniature dishes by hand from polymer clay and other clays.</p>
+    </div>
+  </header>
+
+  <div class="carousel" id="featured" aria-roledescription="carousel" aria-label="Featured miniatures">
+    <div class="car-track" tabindex="0" aria-label="Featured miniatures. Use the arrow keys to change slides.">
+          <figure class="car-slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
+            <img src="photo/web/all-colored.webp" alt="" width="900" height="1200" loading="eager" decoding="async" />
+            <figcaption class="car-caption">
+              <h2>One color, one dessert table</h2>
+              <p>A small series challenge: pink, blue, yellow, and green.</p>
+              <a class="car-btn" href="#series">See the series</a>
+            </figcaption>
+          </figure>
+          <figure class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
+            <img src="photo/web/coraline.webp" alt="" width="1200" height="876" loading="lazy" decoding="async" />
+            <figcaption class="car-caption">
+              <h2>The Other Mother's dinner, in miniature</h2>
+              <p>A Halloween recreation from Coraline.</p>
+              <a class="car-btn" href="#screen">See screen recreations</a>
+            </figcaption>
+          </figure>
+          <figure class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
+            <img src="photo/web/miyazaki.webp" alt="" width="1200" height="1091" loading="lazy" decoding="async" />
+            <figcaption class="car-caption">
+              <h2>Iconic foods from Miyazaki films</h2>
+              <p>Four films, recreated in polymer clay.</p>
+              <a class="car-btn" href="#miyazaki">See the Miyazaki set</a>
+            </figcaption>
+          </figure>
+          <figure class="car-slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
+            <img src="photo/web/hp.webp" alt="" width="1200" height="1110" loading="lazy" decoding="async" />
+            <figcaption class="car-caption">
+              <h2>Hagrid's cake and Ron's sandwich</h2>
+              <p>Treats from the wizarding world.</p>
+              <a class="car-btn" href="#potter">See the Harry Potter set</a>
+            </figcaption>
+          </figure>
+          <figure class="car-slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
+            <img src="photo/web/christmas.webp" alt="" width="1200" height="813" loading="lazy" decoding="async" />
+            <figcaption class="car-caption">
+              <h2>A Christmas dessert table</h2>
+              <p>Cream puffs, gingerbread, a Yule log, and snowmen.</p>
+              <a class="car-btn" href="#tables">See dessert tables</a>
+            </figcaption>
+          </figure>
+    </div>
+    <button class="car-arrow car-prev" type="button" aria-label="Previous slide" aria-controls="featured"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="car-arrow car-next" type="button" aria-label="Next slide" aria-controls="featured"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <p class="car-count" aria-live="polite"><span class="car-current">1</span> / 5</p>
   </div>
-  <p class="life-intro">Away from circuits and code, I create food miniatures from polymer clay and other clays. Each tiny cake, colorful tart, and miniature dish is shaped by hand, with a focus on texture, color, and small details.</p>
-  <section class="story">
-    <h2>My Story</h2>
-    <p class="life-intro">I didn't start out good at this. At first I was simply experimenting and posting my work online. Then I recreated the cupcakes from Barbie's Dreamhouse in clay, and that post took off.</p>
-    <div class="story-stat"><b>3,000+</b><span>likes on my Barbie Dreamhouse cupcakes</span></div>
-    <p class="life-intro">I was so happy. That moment kept me going, and I have kept making things ever since. Handmade crafts have become an important part of my life.</p>
-    <p class="life-intro">It isn't only miniatures. I have also tried resin casting, ultra-light clay, and many other crafts, and every one of them brings me joy. Seeing more and more people follow my work gives me a real sense of accomplishment.</p>
+
+  <section class="band life-band" id="story">
+    <div class="wrap">
+      <h2 class="title">My Story</h2>
+      <div class="story-grid">
+        <div>
+          <p>I didn't start out good at this. At first I was simply experimenting and posting my work online. Then I recreated the cupcakes from Barbie's Dreamhouse in clay, and that post took off.</p>
+          <p>I was so happy. That moment kept me going, and I have kept making things ever since. Handmade crafts have become an important part of my life.</p>
+          <p>It isn't only miniatures. I have also tried resin casting, ultra-light clay, and many other crafts, and every one of them brings me joy. Seeing more and more people follow my work gives me a real sense of accomplishment.</p>
+        </div>
+        <div class="stat-card"><b>3,000+</b><span>likes on my Barbie Dreamhouse cupcakes</span></div>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>One Color per Table</h2>
-    <p class="life-intro">I made this series of miniature dessert tables with polymer clay, UV resin, and resin clay. Each table is built around a single color, from the plates and desserts down to the small details.</p>
+
+  <section class="band tint life-band" id="series">
+    <div class="wrap">
+      <span class="kicker center">Series Challenge</span>
+      <h2 class="title">All Colored</h2>
+      <p class="life-lead">A little challenge I set for myself: build an entire dessert table in just one color. So far, the series includes:</p>
+      <ul class="swatches">
+        <li><i style="--sw:#F4A7C0"></i><b>Pink</b>Japanese-style desserts</li>
+        <li><i style="--sw:#6FA8DC"></i><b>Blue</b>Retro desserts</li>
+        <li><i style="--sw:#F2C94C"></i><b>Yellow</b>Hong Kong&ndash;style treats</li>
+        <li><i style="--sw:#7BC48F"></i><b>Green</b>Fresh, light desserts</li>
+      </ul>
     <div class="unbox" id="unbox">
       <div class="unbox-stage">
         <div class="box3d">
@@ -245,81 +310,131 @@
         </div>
       </div>
       <div class="unbox-info" id="unbox-info" inert>
-        <h3>One Color per Table</h3>
+        <h3>All Colored</h3>
         <ul>
           <li>Polymer clay, UV resin, and resin clay</li>
-          <li>One color per table, from plates to tiny details</li>
-          <li>A full series of miniature dessert tables</li>
+          <li>One color per table, down to the smallest detail</li>
+          <li>Pink, blue, yellow, and green so far</li>
         </ul>
         <p class="unbox-links">
           <a href="photo/web/all-colored.webp">View full size</a>
-          <a href="#scenes">See more miniatures</a>
+          <a href="#screen">See more miniatures</a>
         </p>
       </div>
       <button class="unbox-toggle" type="button" aria-controls="unbox-info" aria-expanded="false">Open the box</button>
       <p class="gallery-note">Drag the gold ribbon up, tap it, or use the button.</p>
     </div>
-  </section>
-  <section id="scenes">
-    <h2>Miniature Dessert Scenes</h2>
-    <div class="gallery-grid gallery-featured">
-      <figure class="gallery-card">
-        <a class="gallery-photo" href="photo/web/mint-chocolate.webp" aria-label="View Mint &amp; Chocolate at full size">
-          <img src="photo/web/mint-chocolate.webp" alt="A miniature dessert setting in mint green and chocolate brown." loading="eager" decoding="async" width="1200" height="956" />
-        </a>
-        <figcaption><strong>Mint &amp; Chocolate</strong>A miniature dessert setting in mint green and chocolate brown.</figcaption>
-      </figure>
-      <figure class="gallery-card">
-        <a class="gallery-photo" href="photo/web/mlp-cake.webp" aria-label="View My Little Pony Cakes at full size">
-          <img src="photo/web/mlp-cake.webp" alt="Colorful miniature cakes with playful decorative details." loading="eager" decoding="async" width="1200" height="928" />
-        </a>
-        <figcaption><strong>My Little Pony Cakes</strong>Colorful miniature cakes with playful decorative details.</figcaption>
-      </figure>
     </div>
-    <p class="gallery-note">Select a photograph to see the details.</p>
-  </section>
-  <section>
-    <h2>Small Bites &amp; Tiny Details</h2>
-    <div class="gallery-grid">
-      <figure class="gallery-card">
-        <a class="gallery-photo" href="photo/web/donut.webp" aria-label="View Mini Donuts at full size">
-          <img src="photo/web/donut.webp" alt="Miniature donuts made with liquid polymer clay, polymer clay, and pastel powder." loading="lazy" decoding="async" width="1170" height="1106" />
-        </a>
-        <figcaption><strong>Mini Donuts</strong>Miniature donuts made with liquid polymer clay, polymer clay, and pastel powder.</figcaption>
-      </figure>
-      <figure class="gallery-card">
-        <a class="gallery-photo" href="photo/web/red-bean.webp" aria-label="View Red Bean Desserts at full size">
-          <img src="photo/web/red-bean.webp" alt="A table of traditional Chinese red bean desserts, made with polymer clay." loading="lazy" decoding="async" width="1200" height="1182" />
-        </a>
-        <figcaption><strong>Red Bean Desserts</strong>A table of traditional Chinese red bean desserts, made with polymer clay.</figcaption>
-      </figure>
-      <figure class="gallery-card">
-        <a class="gallery-photo" href="photo/web/barbie-tart.webp" aria-label="View Barbie Tarts at full size">
-          <img src="photo/web/barbie-tart.webp" alt="Tiny tarts with bright colors and sculpted toppings." loading="lazy" decoding="async" width="900" height="1200" />
-        </a>
-        <figcaption><strong>Barbie Tarts</strong>Tiny tarts with bright colors and sculpted toppings.</figcaption>
-      </figure>
-      <figure class="gallery-card">
-        <a class="gallery-photo" href="photo/web/little-cupcake.webp" aria-label="View Little Cupcakes at full size">
-          <img src="photo/web/little-cupcake.webp" alt="A small assortment of swirled frosting and tiny toppings." loading="lazy" decoding="async" width="900" height="1200" />
-        </a>
-        <figcaption><strong>Little Cupcakes</strong>A small assortment of swirled frosting and tiny toppings.</figcaption>
-      </figure>
-      <figure class="gallery-card">
-        <a class="gallery-photo" href="photo/web/little-tart.webp" aria-label="View Little Tarts at full size">
-          <img src="photo/web/little-tart.webp" alt="Miniature fruit tarts, each with its own finishing touches." loading="lazy" decoding="async" width="900" height="1200" />
-        </a>
-        <figcaption><strong>Little Tarts</strong>Miniature fruit tarts, each with its own finishing touches.</figcaption>
-      </figure>
-      <figure class="gallery-card">
-        <a class="gallery-photo" href="photo/web/mini-crumbl-cookies.webp" aria-label="View Mini Crumbl Cookies at full size">
-          <img src="photo/web/mini-crumbl-cookies.webp" alt="A pink tray of tiny decorated cookies, shown in the palm of a hand." loading="lazy" decoding="async" width="900" height="1200" />
-        </a>
-        <figcaption><strong>Mini Crumbl Cookies</strong>A pink tray of tiny decorated cookies, shown in the palm of a hand.</figcaption>
-      </figure>
     </div>
   </section>
+
+  <section class="band life-band" id="screen">
+    <div class="wrap">
+      <span class="kicker center">From Screen to Table</span>
+      <h2 class="title">Film &amp; Screen Recreations</h2>
+      <article class="feature" id="barbie">
+        <div class="feature-media">
+          <a class="gallery-photo" href="photo/web/barbie-tart.webp" aria-label="View Barbie tarts at full size"><img src="photo/web/barbie-tart.webp" alt="Barbie tarts: tiny tarts with bright colors and sculpted toppings" loading="lazy" decoding="async" width="900" height="1200" /></a>
+        </div>
+        <div class="feature-text">
+          <h3>Barbie Tarts</h3>
+          <p>Each little tart borrows a signature trait from a character in <a href="https://en.wikipedia.org/wiki/Barbie:_Life_in_the_Dreamhouse" target="_blank" rel="noopener"><cite>Barbie: Life in the Dreamhouse</cite></a>, so every one has its own personality.</p>
+        </div>
+      </article>
+      <article class="feature feature-flip" id="coraline">
+        <div class="feature-media">
+          <a class="gallery-photo" href="photo/web/coraline.webp" aria-label="View Coraline at full size"><img src="photo/web/coraline.webp" alt="Coraline: a miniature roast chicken, mashed potatoes with gravy, and a full dinner spread" loading="lazy" decoding="async" width="1200" height="876" /></a>
+        </div>
+        <div class="feature-text">
+          <h3>Coraline</h3>
+          <p>For Halloween, I recreated the Other Mother’s dinner party from <a href="https://en.wikipedia.org/wiki/Coraline_(film)" target="_blank" rel="noopener"><cite>Coraline</cite></a>. My favorite pieces are the roast chicken and the mashed potatoes with gravy.</p>
+        </div>
+      </article>
+      <article class="feature" id="miyazaki">
+        <div class="feature-media">
+          <a class="gallery-photo" href="photo/web/miyazaki.webp" aria-label="View Miyazaki foods at full size"><img src="photo/web/miyazaki.webp" alt="Miyazaki foods: a sandwich, a ham steak, bacon and eggs in a skillet, and an omelet" loading="lazy" decoding="async" width="1200" height="1091" /></a>
+        </div>
+        <div class="feature-text">
+          <h3>Hayao Miyazaki Films</h3>
+          <p>Famous foods from four Miyazaki films, recreated in polymer clay: <a href="https://en.wikipedia.org/wiki/The_Wind_Rises" target="_blank" rel="noopener"><cite>The Wind Rises</cite></a>, <a href="https://en.wikipedia.org/wiki/The_Boy_and_the_Heron" target="_blank" rel="noopener"><cite>The Boy and the Heron</cite></a>, <a href="https://en.wikipedia.org/wiki/Howl%27s_Moving_Castle_(film)" target="_blank" rel="noopener"><cite>Howl’s Moving Castle</cite></a>, and <a href="https://en.wikipedia.org/wiki/Porco_Rosso" target="_blank" rel="noopener"><cite>Porco Rosso</cite></a>.</p>
+        </div>
+      </article>
+      <article class="feature feature-flip" id="potter">
+        <div class="feature-media feature-pair">
+          <a class="gallery-photo" href="photo/web/hp-honeydukes.webp" aria-label="View Honeydukes at full size"><img src="photo/web/hp-honeydukes.webp" alt="Honeydukes: a paper bag of sweets, a pumpkin pasty, a pie, and a frothy mug" loading="lazy" decoding="async" width="900" height="1200" /></a>
+          <a class="gallery-photo" href="photo/web/hp.webp" aria-label="View Harry Potter at full size"><img src="photo/web/hp.webp" alt="Harry Potter: Hagrid’s pink birthday cake for Harry, rock cakes, jelly beans, and a sandwich" loading="lazy" decoding="async" width="1200" height="1110" /></a>
+        </div>
+        <div class="feature-text">
+          <h3>Harry Potter &amp; Honeydukes</h3>
+          <p>A taste of the wizarding world of <a href="https://en.wikipedia.org/wiki/Harry_Potter_(film_series)" target="_blank" rel="noopener"><cite>Harry Potter</cite></a>: an assortment of Honeydukes sweets, Hagrid’s birthday cake for Harry, and Ron’s sandwich.</p>
+        </div>
+      </article>
+      <article class="feature" id="ponies">
+        <div class="feature-media">
+          <a class="gallery-photo" href="photo/web/mlp-cake.webp" aria-label="View My Little Pony cakes at full size"><img src="photo/web/mlp-cake.webp" alt="My Little Pony cakes: colorful mini cakes with playful details" loading="lazy" decoding="async" width="1200" height="928" /></a>
+        </div>
+        <div class="feature-text">
+          <h3>My Little Pony Cakes</h3>
+          <p>Mini cakes that each capture the signature look of one of the Mane Six from <a href="https://en.wikipedia.org/wiki/My_Little_Pony:_Friendship_Is_Magic" target="_blank" rel="noopener"><cite>My Little Pony: Friendship Is Magic</cite></a>.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band tint life-band" id="tables">
+    <div class="wrap">
+      <span class="kicker center">Dessert Tables</span>
+      <h2 class="title">Sweet Tables &amp; Tiny Shops</h2>
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <a class="gallery-photo" href="photo/web/christmas.webp" aria-label="View Christmas table at full size"><img src="photo/web/christmas.webp" alt="Christmas table: a cream-puff tree, a Yule log, gingerbread men, candy canes, and snowman cupcakes" loading="lazy" decoding="async" width="1200" height="813" /></a>
+          <figcaption><strong>Christmas</strong>A matcha cream-puff tower, gingerbread men and candy canes, a Yule log cake, and snowman cupcakes.</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="gallery-photo" href="photo/web/donut.webp" aria-label="View Miniature donuts with pastel glazes and sprinkles at full size"><img src="photo/web/donut.webp" alt="Miniature donuts with pastel glazes and sprinkles" loading="lazy" decoding="async" width="1170" height="1106" /></a>
+          <figcaption><strong>The Donut Shop</strong>I opened a tiny donut shop!</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="gallery-photo" href="photo/web/little-cupcake.webp" aria-label="View Miniature cupcakes with swirled frosting at full size"><img src="photo/web/little-cupcake.webp" alt="Miniature cupcakes with swirled frosting" loading="lazy" decoding="async" width="900" height="1200" /></a>
+          <figcaption><strong>The Cupcake Shop</strong>And next door, a tiny cupcake shop!</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="gallery-photo" href="photo/web/little-tart.webp" aria-label="View Miniature fruit tarts in assorted flavors at full size"><img src="photo/web/little-tart.webp" alt="Miniature fruit tarts in assorted flavors" loading="lazy" decoding="async" width="900" height="1200" /></a>
+          <figcaption><strong>Little Tarts</strong>Little tarts in all kinds of delicious flavors.</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="gallery-photo" href="photo/web/mint-chocolate.webp" aria-label="View Mint green and chocolate brown miniature desserts at full size"><img src="photo/web/mint-chocolate.webp" alt="Mint green and chocolate brown miniature desserts" loading="lazy" decoding="async" width="1200" height="956" /></a>
+          <figcaption><strong>Mint Chocolate</strong>A dessert table in mint and chocolate.</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="gallery-photo" href="photo/web/red-bean.webp" aria-label="View Traditional Chinese red bean desserts in miniature at full size"><img src="photo/web/red-bean.webp" alt="Traditional Chinese red bean desserts in miniature" loading="lazy" decoding="async" width="1200" height="1182" /></a>
+          <figcaption><strong>Red Bean Treats</strong>A table of classic Chinese red bean desserts.</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="gallery-photo" href="photo/web/melon-cake.webp" aria-label="View A miniature melon cake layered inside a melon rind at full size"><img src="photo/web/melon-cake.webp" alt="A miniature melon cake layered inside a melon rind" loading="lazy" decoding="async" width="900" height="1200" /></a>
+          <figcaption><strong>Melon Cake</strong>A sweet melon cake, served in its own rind.</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="gallery-photo" href="photo/web/mini-crumbl-cookies.webp" aria-label="View A pink tray of tiny decorated cookies held in a palm at full size"><img src="photo/web/mini-crumbl-cookies.webp" alt="A pink tray of tiny decorated cookies held in a palm" loading="lazy" decoding="async" width="900" height="1200" /></a>
+          <figcaption><strong>Mini Crumbl Cookies</strong>Crumbl cookies, shrunk down to bite size!</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="gallery-photo" href="photo/web/mango-cake.webp" aria-label="View A miniature mango cake with a slice cut out, topped with fruit and flowers at full size"><img src="photo/web/mango-cake.webp" alt="A miniature mango cake with a slice cut out, topped with fruit and flowers" loading="lazy" decoding="async" width="900" height="1200" /></a>
+          <figcaption><strong>Mango Cake</strong>A light, fresh little mango cake!</figcaption>
+        </figure>
+      </div>
+      <p class="gallery-note">Select a photograph to see it at full size.</p>
+    </div>
+  </section>
+
 </main>
+
+<div class="dock" role="navigation" aria-label="On this page">
+  <a href="#story" class="is-active">Story</a>
+  <a href="#series">Series</a>
+  <a href="#screen">Screen</a>
+  <a href="#tables">Tables</a>
+</div>
 
 <footer>
   Rei Li &nbsp;·&nbsp; Electrical Engineering &nbsp;·&nbsp;
@@ -439,6 +554,50 @@
     setAngle(0);
   })();
 </script>
+
+<script src="site.js?v=20261219"></script>
+<script>
+  // Carousel: changes only on arrow click, swipe, or arrow keys. No autoplay.
+  (function () {
+    var root = document.getElementById('featured');
+    var track = root.querySelector('.car-track');
+    var slides = track.querySelectorAll('.car-slide');
+    var prev = root.querySelector('.car-prev');
+    var next = root.querySelector('.car-next');
+    var current = root.querySelector('.car-current');
+    var index = 0;
+
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: i * track.clientWidth });
+    }
+
+    function sync() {
+      index = Math.round(track.scrollLeft / track.clientWidth);
+      current.textContent = index + 1;
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      slides.forEach(function (s, n) {
+        var on = n === index;
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        s.querySelectorAll('a').forEach(function (a) { a.tabIndex = on ? 0 : -1; });
+      });
+    }
+
+    prev.addEventListener('click', function () { go(index - 1); });
+    next.addEventListener('click', function () { go(index + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+    });
+    var t;
+    track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(sync, 60); }, { passive: true });
+    window.addEventListener('resize', function () { go(index); });
+    sync();
+  })();
+</script>
+
+
 
 </body>
 </html>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Publications — Rei Li</title>
   <meta name="description" content="Journal articles, conference papers, and thesis research by Rei Li." />
-  <link rel="stylesheet" href="style.css?v=20261218" />
+  <link rel="stylesheet" href="style.css?v=20261219" />
 </head>
 <body class="site page-pubs">
 
@@ -16,6 +16,7 @@
     <li><a href="publications.html" class="active" aria-current="page">Publications</a></li>
     <li><a href="research.html">Research</a></li>
     <li><a href="life.html">Life</a></li>
+    <li><a class="nav-cta" href="mailto:xl5871@nyu.edu">Contact</a></li>
   </ul>
 </nav>
 
@@ -169,6 +170,13 @@
 
 </main>
 
+<div class="dock" role="navigation" aria-label="Filter publications">
+  <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+  <button class="filter" data-filter="journal" aria-pressed="false">Journal</button>
+  <button class="filter" data-filter="conference" aria-pressed="false">Conference</button>
+  <button class="filter" data-filter="thesis" aria-pressed="false">Thesis</button>
+</div>
+
 <footer>
   Rei Li &nbsp;·&nbsp; Electrical Engineering &nbsp;·&nbsp; <a href="https://engineering.nyu.edu/" target="_blank" rel="noopener">NYU Tandon School of Engineering</a>
   &nbsp;·&nbsp;
@@ -181,7 +189,8 @@
     var start = document.getElementById('holo-start');
     var display = document.getElementById('holo-display');
     var device = holo.querySelector('.holo-device');
-    var buttons = holo.querySelectorAll('.filter');
+    var options = holo.querySelectorAll('.filter');
+    var buttons = document.querySelectorAll('.filter');   // hologram options + bottom capsule
     var groups = document.querySelectorAll('.pub-group');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var started = false;
@@ -197,7 +206,7 @@
     function ready() {
       display.removeAttribute('inert');
       start.hidden = true;
-      buttons[0].focus({ preventScroll: true });
+      options[0].focus({ preventScroll: true });
     }
 
     function play() {
@@ -231,7 +240,7 @@
       btn.addEventListener('click', function () {
         var f = btn.getAttribute('data-filter');
         buttons.forEach(function (b) {
-          var on = b === btn;
+          var on = b.getAttribute('data-filter') === f;
           b.classList.toggle('is-active', on);
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
