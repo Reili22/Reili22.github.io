@@ -240,13 +240,16 @@ body.site { color: var(--ink); background: #fff; }
   background: var(--theme);
   font-size: 17px;
   font-weight: 500;
-  transition: opacity 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 body.site main a.btn { color: #fff; }
-.site .btn:hover { text-decoration: none; opacity: 0.88; }
+.site .btn:hover {
+  text-decoration: none;
+  background: color-mix(in srgb, var(--theme) 92%, #000);
+}
 
-.site .more { font-size: 17px; }
+.site .more { display: inline-block; font-size: 17px; }
 .site .more::after { content: ' \203A'; }
 
 /* ── HERO ────────────────────────────────────────────────────────────────── */
@@ -744,9 +747,19 @@ body.site main a.btn { color: #fff; }
 .site .holo-opt b { font-size: 17px; font-weight: 700; }
 
 .site .holo-opt:hover {
-  background: rgba(var(--holo), 0.14);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08));
   border-color: rgba(var(--holo), 0.6);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 14px rgba(var(--holo), 0.18);
 }
+
+/* once the projection has settled, options answer the pointer without entrance delays */
+.site .holo.is-ready .holo-opt:nth-child(n) {
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out, background 0.15s ease-out,
+              border-color 0.15s ease-out, box-shadow 0.15s ease-out;
+  transition-delay: 0s;
+}
+
+.site .holo.is-ready .holo-opt:hover { transform: translateY(-2px); }
 
 .site .holo-opt.is-active {
   border-color: var(--holo-pick);
@@ -774,10 +787,10 @@ body.site main a.btn { color: #fff; }
   font: 500 17px var(--sans);
   color: #fff;
   cursor: pointer;
-  transition: opacity 0.3s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
-.site .holo-start:hover { opacity: 0.88; }
+.site .holo-start:hover { background: color-mix(in srgb, var(--theme) 92%, #000); }
 .site .holo-start:focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; }
 .site .holo-start:disabled { opacity: 0; cursor: default; }
 .site .holo-start[hidden] { display: inline-flex; visibility: hidden; }
@@ -797,9 +810,36 @@ body.site main a.btn { color: #fff; }
     transition: none !important;
     animation: none !important;
   }
+  .site .btn:hover, .site .more:hover, .site .holo-start:hover { transform: none; }
 }
 
 .site .pub-group { scroll-margin-top: 52px; }
+
+/* ── HOVER FEEDBACK (buttons and clickable cards) ───────────────────────────
+   Lift 2px, deeper shadow, background 8% darker, 150ms ease-out both ways.  */
+.site .btn,
+.site .more,
+.site .holo-start {
+  cursor: pointer;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out,
+              background-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.site .btn:hover,
+.site .holo-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.site .more:hover { transform: translateY(-2px); }
+
+.site .holo:not(.is-open) .holo-device { transition: transform 0.15s ease-out, filter 0.15s ease-out; }
+.site .holo:not(.is-open) .holo-device:hover {
+  transform: translate(-50%, -2px);
+  filter: brightness(0.92) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.5));
+}
+
+.nav-links a, footer a { transition: color 0.15s ease-out; }
 
 .site .pub-group[hidden] { display: none; }
 

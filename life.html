@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@400;600;700&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261217" />
+  <link rel="stylesheet" href="style.css?v=20261218" />
   <style>
     :root {
       --dark: #000; --primary: #E3B26E; --accent: #7a5a32;
@@ -84,9 +84,10 @@
     .gallery-photo {
       display: block; background: #12100d; border-radius: 6px; overflow: hidden;
       border: 1px solid rgba(227, 178, 110, 0.22);
-      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      cursor: pointer;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out, background-color 0.15s ease-out;
     }
-    .gallery-photo:hover { transform: translateY(-4px); border-color: rgba(244, 211, 155, 0.6); box-shadow: 0 0 0 1px rgba(244, 211, 155, 0.15), 0 14px 40px rgba(214, 140, 60, 0.22); }
+    .gallery-photo:hover { transform: translateY(-2px); background-color: #0a0907; border-color: rgba(244, 211, 155, 0.6); box-shadow: 0 0 0 1px rgba(244, 211, 155, 0.15), 0 14px 36px rgba(0, 0, 0, 0.75), 0 6px 24px rgba(214, 140, 60, 0.22); }
     .gallery-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; }
     .gallery-featured img { aspect-ratio: 4 / 3; }
     .gallery-photo:focus-visible { outline: 2px solid #f4d39b; outline-offset: 4px; }
@@ -162,9 +163,16 @@
     .unbox-links { display: flex; justify-content: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
     .unbox-links a { padding: 9px 20px; border-radius: 999px; border: 1px solid rgba(244, 211, 155, 0.6); color: #f4d39b; font-size: 15px; font-weight: 600; }
     .unbox-links a:first-child { background: var(--gold); background-size: 220% auto; color: #2a1a08; border-color: transparent; }
-    .unbox-links a:hover { text-decoration: none; filter: brightness(1.1); }
+    .unbox-links a { display: inline-block; cursor: pointer; transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out; }
+    .unbox-links a:hover { text-decoration: none; transform: translateY(-2px); background-color: rgba(0, 0, 0, 0.08); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6); }
+    .unbox-links a:first-child:hover { background-image: linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08)), var(--gold); }
     .unbox-toggle { margin-top: 26px; padding: 10px 24px; border-radius: 999px; border: 1px solid rgba(244, 211, 155, 0.6); background: transparent; color: #f4d39b; font: 600 15px 'Nunito', sans-serif; cursor: pointer; }
-    .unbox-toggle:hover { background: rgba(244, 211, 155, 0.1); }
+    .unbox-toggle { transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out; }
+    .unbox-toggle:hover { transform: translateY(-2px); background-color: rgba(0, 0, 0, 0.08); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6); }
+    .tab { transition: transform 0.15s ease-out, filter 0.15s ease-out; }
+    .tab:hover { transform: translateY(-2px); filter: brightness(0.92) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.75)); }
+    .unbox.is-info .product { cursor: pointer; transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; }
+    .unbox.is-info .product:hover { transform: translate3d(0, -177px, 30px) scale(1.12); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85); }
     .unbox-toggle:focus-visible { outline: 2px solid #f4d39b; outline-offset: 3px; }
     @media (max-width: 640px) {
       .unbox { --scale: 0.8; }
@@ -176,6 +184,7 @@
     @media (prefers-reduced-motion: reduce) {
       .sky::before, .sky::after, .spark, main .page-header h1, main section h2, .story-stat b { animation: none; }
       .product, .unbox-info { transition: none; }
+      .gallery-photo:hover, .unbox-links a:hover, .unbox-toggle:hover, .tab:hover { transform: none; }
       .sky::before, .sky::after { opacity: 0.7; }
     }
   </style>
