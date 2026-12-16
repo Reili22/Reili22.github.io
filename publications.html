@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261116" />
+  <link rel="stylesheet" href="style.css?v=20261216" />
 </head>
 <body class="site page-pubs">
 
@@ -29,13 +29,56 @@
       <span class="kicker">Journal · Conference · Thesis</span>
       <h1>Publications</h1>
       <p class="page-intro">Journal articles, conference papers, and thesis research.</p>
-      <div class="segmented" role="group" aria-label="Filter publications">
-        <div class="segmented-inner">
-          <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter" data-filter="thesis" aria-pressed="false">Thesis</button>
-          <button class="filter" data-filter="journal" aria-pressed="false">Journal Articles</button>
-          <button class="filter" data-filter="conference" aria-pressed="false">Conference Papers</button>
+      <div class="holo" id="holo">
+        <div class="holo-scene">
+
+          <div class="holo-display" id="holo-display" inert>
+            <div class="holo-panel">
+              <p class="holo-label"><span class="holo-dot"></span>Select a collection</p>
+              <div class="holo-options" role="group" aria-label="Filter publications">
+                <button class="holo-opt filter is-active" data-filter="all" aria-pressed="true">
+                  <span class="holo-n">09</span>
+                  <b>All Work</b>
+                  <small>Every paper and the thesis</small>
+                </button>
+                <button class="holo-opt filter" data-filter="journal" aria-pressed="false">
+                  <span class="holo-n">05</span>
+                  <b>Journal Articles</b>
+                  <small>2 published · 1 accepted · 2 in review</small>
+                </button>
+                <button class="holo-opt filter" data-filter="conference" aria-pressed="false">
+                  <span class="holo-n">03</span>
+                  <b>Conference Papers</b>
+                  <small>1 published · 2 accepted</small>
+                </button>
+                <button class="holo-opt filter" data-filter="thesis" aria-pressed="false">
+                  <span class="holo-n">01</span>
+                  <b>Thesis</b>
+                  <small>KV260 encryption accelerator</small>
+                </button>
+              </div>
+              <span class="holo-sweep" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="holo-beam" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+
+          <div class="holo-device" aria-hidden="true">
+            <div class="dev-top">
+              <span class="dev-lens"></span>
+              <span class="dev-lid dev-lid-l"></span>
+              <span class="dev-lid dev-lid-r"></span>
+            </div>
+            <div class="dev-body"><span class="dev-led"></span></div>
+          </div>
+
         </div>
+        <button class="holo-start" id="holo-start" type="button">
+          Start projection
+          <kbd>Space</kbd>
+        </button>
       </div>
     </div>
   </section>
@@ -70,7 +113,7 @@
             <span class="pub-id">J4</span>
             <div>
               <h3>Carry Conservation in Approximate Accumulators: Quantizer Equivalence and an Entropy Bound</h3>
-              <p class="pub-meta">Integration, the VLSI Journal<span class="sep">·</span><span class="st st-review">Under Review</span></p>
+              <p class="pub-meta">Integration, the VLSI Journal<span class="sep">·</span><span class="st st-accepted">Accepted</span></p>
             </div>
           </article>
           <article class="pub">
@@ -92,7 +135,7 @@
             <span class="pub-id">J1</span>
             <div>
               <h3>Evaluating SOC-Weighted Adaptive Control in Photovoltaic–Battery Inverter Systems</h3>
-              <p class="pub-meta">IEEE Access<span class="sep">·</span><span class="st st-review">Under Review</span></p>
+              <p class="pub-meta">IEEE Access<span class="sep">·</span><span class="st st-published">Published</span></p>
               <p class="pub-abstract">Proposes a State-of-Charge-aware adaptive phase-angle control framework that improves frequency stability while preventing excessive battery discharge in photovoltaic–battery inverter systems. The controller adapts its phase-angle reference dynamically according to real-time SoC measurements, balancing grid support capability with battery longevity.</p>
             </div>
           </article>
@@ -141,8 +184,56 @@
 
 <script>
   (function () {
-    var buttons = document.querySelectorAll('.filter');
+    var holo = document.getElementById('holo');
+    var start = document.getElementById('holo-start');
+    var display = document.getElementById('holo-display');
+    var device = holo.querySelector('.holo-device');
+    var buttons = holo.querySelectorAll('.filter');
     var groups = document.querySelectorAll('.pub-group');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var started = false;
+
+    // Opening sequence: lids part, beam rises, display unfolds, then holds still.
+    var steps = [
+      ['is-open', 0],
+      ['is-beam', 650],
+      ['is-display', 1250],
+      ['is-ready', 2300]
+    ];
+
+    function ready() {
+      display.removeAttribute('inert');
+      start.hidden = true;
+      buttons[0].focus({ preventScroll: true });
+    }
+
+    function play() {
+      if (started) return;
+      started = true;
+      start.disabled = true;
+      if (reduce) {
+        steps.forEach(function (s) { holo.classList.add(s[0]); });
+        ready();
+        return;
+      }
+      steps.forEach(function (s) {
+        setTimeout(function () {
+          holo.classList.add(s[0]);
+          if (s[0] === 'is-ready') ready();
+        }, s[1]);
+      });
+    }
+
+    start.addEventListener('click', play);
+    device.addEventListener('click', play);
+    document.addEventListener('keydown', function (e) {
+      if (started || e.code !== 'Space') return;
+      var t = e.target.tagName;
+      if (t === 'INPUT' || t === 'TEXTAREA' || t === 'BUTTON' || t === 'A') return;
+      e.preventDefault();
+      play();
+    });
+
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var f = btn.getAttribute('data-filter');
@@ -151,9 +242,12 @@
           b.classList.toggle('is-active', on);
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+        var first = null;
         groups.forEach(function (g) {
           g.hidden = !(f === 'all' || g.getAttribute('data-group') === f);
+          if (!g.hidden && !first) first = g;
         });
+        if (first) first.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       });
     });
   })();
