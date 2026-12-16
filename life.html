@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@400;600;700&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261216" />
+  <link rel="stylesheet" href="style.css?v=20261217" />
   <style>
     :root {
       --dark: #000; --primary: #E3B26E; --accent: #7a5a32;
@@ -104,13 +104,78 @@
       animation: shine 7s linear infinite;
     }
     .story-stat span { display: block; margin-top: 4px; font-size: 15px; letter-spacing: 0.02em; color: var(--muted); }
+
+    /* ── Unboxing: drag the ribbon, the lid turns on its back hinge ── */
+    .unbox { --w: 300px; --h: 190px; --d: 220px; --s: 34px; --a: 0deg; --t: 0; --scale: 1; margin-top: 28px; text-align: center; }
+    .unbox-stage { height: 580px; perspective: 1400px; perspective-origin: 50% 10%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 80px; user-select: none; -webkit-user-select: none; }
+    .box3d { position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; transform: scale(var(--scale)) rotateX(-18deg) rotateY(-24deg); }
+    .bface, .product { position: absolute; left: 50%; top: 50%; }
+    .bface { background: linear-gradient(160deg, #1c1813, #0b0907); border: 1px solid rgba(227, 178, 110, 0.45); }
+    .b-front, .b-back { width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); }
+    .b-front { transform: translateZ(calc(var(--d) / 2)); overflow: hidden; }
+    .b-back  { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); background: #0d0b08; }
+    .b-left, .b-right { width: var(--d); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--d) / -2); background: linear-gradient(90deg, #0a0806, #15110c); }
+    .b-left  { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+    .b-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+    .b-bottom, .b-glow, .b-shadow { width: var(--w); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--w) / -2); }
+    .b-bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); background: #060504; }
+    .b-shadow { border: 0; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.85), transparent); transform: rotateX(-90deg) translateZ(calc(var(--h) / 2 + 2px)) scale(1.45); }
+    .b-glow { border: 0; background: radial-gradient(closest-side, rgba(244, 211, 155, 0.55), transparent); opacity: var(--t); transform: rotateX(-90deg) translateZ(calc(var(--h) / -2 + 6px)); pointer-events: none; }
+    .ribbon { position: absolute; left: 50%; top: 0; bottom: 0; width: 34px; margin-left: -17px; background: var(--gold); background-size: 220% auto; opacity: 0.9; }
+    .box-label { position: absolute; left: 0; right: 0; bottom: 18px; font-family: 'Dancing Script', cursive; font-size: 24px; color: #f4d39b; text-shadow: 0 1px 6px #000; }
+    .b-front .box-label { background: linear-gradient(to right, transparent, #0b0907 30%, #0b0907 70%, transparent); }
+
+    .lid { position: absolute; left: 50%; top: 50%; width: calc(var(--w) + 10px); height: 0; margin-left: calc(var(--w) / -2 - 5px); transform-style: preserve-3d; transform-origin: 0 0; transform: translate3d(0, calc(var(--h) / -2 - 1px), calc(var(--d) / -2 - 5px)) rotateX(var(--a)); }
+    .lid-face { position: absolute; left: 0; top: 0; background: linear-gradient(160deg, #241e16, #0e0b08); border: 1px solid rgba(227, 178, 110, 0.6); }
+    .lid-top { width: 100%; height: calc(var(--d) + 10px); transform-origin: 0 0; transform: rotateX(90deg); overflow: hidden; }
+    .lid-front, .lid-back { width: 100%; height: var(--s); }
+    .lid-front { transform: translateZ(calc(var(--d) + 10px)); }
+    .lid-l, .lid-r { width: calc(var(--d) + 10px); height: var(--s); transform-origin: 0 0; transform: rotateY(-90deg); }
+    .lid-r { left: 100%; }
+    .lid-front .ribbon { overflow: visible; }
+
+    .tab {
+      position: absolute; left: 50%; top: calc(100% - 2px); width: 46px; height: 70px; margin-left: -23px;
+      border: 0; padding: 30px 0 0; cursor: grab; touch-action: none;
+      background: var(--gold); background-size: 220% auto;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+      font: 700 11px 'Nunito', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #3a2610;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+    }
+    .tab:active { cursor: grabbing; }
+    .tab:focus-visible { outline: 2px solid #fff4dc; outline-offset: 3px; }
+
+    .product {
+      width: 141px; height: 188px; margin: -94px 0 0 -70px; padding: 4px; border-radius: 3px;
+      background: var(--gold); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      transform: translate3d(0, 1px, 0);
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .product img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+    .unbox.is-open .product { transform: translate3d(0, -175px, 30px) scale(1.12); transition-duration: 0.9s; transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+    .unbox-info { max-width: 460px; margin: -8px auto 0; opacity: 0; transform: translateY(10px); transition: opacity 0.5s, transform 0.5s; }
+    .unbox.is-info .unbox-info { opacity: 1; transform: none; }
+    .unbox-info h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 600; color: #F2D3A2; }
+    .unbox-info ul { list-style: none; margin-top: 10px; font-size: 16px; line-height: 1.9; color: var(--text); }
+    .unbox-info li::before { content: '\2726'; margin-right: 10px; color: #f4d39b; font-size: 12px; }
+    .unbox-links { display: flex; justify-content: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
+    .unbox-links a { padding: 9px 20px; border-radius: 999px; border: 1px solid rgba(244, 211, 155, 0.6); color: #f4d39b; font-size: 15px; font-weight: 600; }
+    .unbox-links a:first-child { background: var(--gold); background-size: 220% auto; color: #2a1a08; border-color: transparent; }
+    .unbox-links a:hover { text-decoration: none; filter: brightness(1.1); }
+    .unbox-toggle { margin-top: 26px; padding: 10px 24px; border-radius: 999px; border: 1px solid rgba(244, 211, 155, 0.6); background: transparent; color: #f4d39b; font: 600 15px 'Nunito', sans-serif; cursor: pointer; }
+    .unbox-toggle:hover { background: rgba(244, 211, 155, 0.1); }
+    .unbox-toggle:focus-visible { outline: 2px solid #f4d39b; outline-offset: 3px; }
     @media (max-width: 640px) {
+      .unbox { --scale: 0.8; }
+      .unbox-stage { height: 490px; padding-bottom: 60px; }
       .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
       .page-header h1 { font-size: 40px; }
     }
     @media (max-width: 420px) { .gallery-featured { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) {
       .sky::before, .sky::after, .spark, main .page-header h1, main section h2, .story-stat b { animation: none; }
+      .product, .unbox-info { transition: none; }
       .sky::before, .sky::after { opacity: 0.7; }
     }
   </style>
@@ -145,13 +210,48 @@
   <section>
     <h2>One Color per Table</h2>
     <p class="life-intro">I made this series of miniature dessert tables with polymer clay, UV resin, and resin clay. Each table is built around a single color, from the plates and desserts down to the small details.</p>
-    <figure class="gallery-card gallery-hero">
-      <a class="gallery-photo" href="photo/web/all-colored.webp" aria-label="View One Color per Table at full size">
-        <img src="photo/web/all-colored.webp" alt="A series of miniature dessert tables made with polymer clay, UV resin, and resin clay. Each table is built around a single color." loading="eager" decoding="async" width="900" height="1200" />
-      </a>
-    </figure>
+    <div class="unbox" id="unbox">
+      <div class="unbox-stage">
+        <div class="box3d">
+          <div class="bface b-shadow" aria-hidden="true"></div>
+          <div class="bface b-bottom" aria-hidden="true"></div>
+          <div class="bface b-back" aria-hidden="true"></div>
+          <div class="bface b-left" aria-hidden="true"></div>
+          <div class="bface b-right" aria-hidden="true"></div>
+          <div class="bface b-glow" aria-hidden="true"></div>
+          <a class="product" href="photo/web/all-colored.webp" tabindex="-1" aria-label="View One Color per Table at full size">
+            <img src="photo/web/all-colored.webp" alt="A series of miniature dessert tables made with polymer clay, UV resin, and resin clay. Each table is built around a single color." loading="eager" decoding="async" width="900" height="1200" />
+          </a>
+          <div class="bface b-front" aria-hidden="true"><span class="ribbon"></span><span class="box-label">Made by Hand</span></div>
+          <div class="lid">
+            <div class="lid-face lid-back" aria-hidden="true"></div>
+            <div class="lid-face lid-l" aria-hidden="true"></div>
+            <div class="lid-face lid-r" aria-hidden="true"></div>
+            <div class="lid-face lid-top" aria-hidden="true"><span class="ribbon"></span></div>
+            <div class="lid-face lid-front">
+              <span class="ribbon" aria-hidden="true"></span>
+              <button class="tab" type="button" aria-controls="unbox-info" aria-label="Pull the ribbon to open the box">Pull</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="unbox-info" id="unbox-info" inert>
+        <h3>One Color per Table</h3>
+        <ul>
+          <li>Polymer clay, UV resin, and resin clay</li>
+          <li>One color per table, from plates to tiny details</li>
+          <li>A full series of miniature dessert tables</li>
+        </ul>
+        <p class="unbox-links">
+          <a href="photo/web/all-colored.webp">View full size</a>
+          <a href="#scenes">See more miniatures</a>
+        </p>
+      </div>
+      <button class="unbox-toggle" type="button" aria-controls="unbox-info" aria-expanded="false">Open the box</button>
+      <p class="gallery-note">Drag the gold ribbon up, tap it, or use the button.</p>
+    </div>
   </section>
-  <section>
+  <section id="scenes">
     <h2>Miniature Dessert Scenes</h2>
     <div class="gallery-grid gallery-featured">
       <figure class="gallery-card">
@@ -218,6 +318,118 @@
   &nbsp;·&nbsp;
   <a href="mailto:xl5871@nyu.edu">xl5871@nyu.edu</a>
 </footer>
+
+<script>
+  (function () {
+    var root = document.getElementById('unbox');
+    var tab = root.querySelector('.tab');
+    var toggleBtn = root.querySelector('.unbox-toggle');
+    var info = document.getElementById('unbox-info');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var MAX = 112, THRESHOLD = 42;
+    var angle = 0, vel = 0, raf = 0, timer = 0, wantOpen = false;
+    var drag = null, suppressClick = false;
+
+    function setAngle(x) {
+      angle = x;
+      root.style.setProperty('--a', x + 'deg');
+      root.style.setProperty('--t', Math.max(0, Math.min(1, x / MAX)).toFixed(3));
+    }
+
+    // Damped spring: the lid settles with a little give, and never passes through the box.
+    function springTo(target, done) {
+      cancelAnimationFrame(raf);
+      if (reduce) { setAngle(target); vel = 0; if (done) done(); return; }
+      var last = performance.now();
+      raf = requestAnimationFrame(function step(now) {
+        var dt = Math.min(0.032, (now - last) / 1000);
+        last = now;
+        vel += (-160 * (angle - target) - 17 * vel) * dt;
+        var next = angle + vel * dt;
+        if (next < 0) { next = 0; vel = -vel * 0.25; }
+        setAngle(next);
+        if (Math.abs(angle - target) < 0.15 && Math.abs(vel) < 0.6) {
+          setAngle(target); vel = 0;
+          if (done) done();
+          return;
+        }
+        raf = requestAnimationFrame(step);
+      });
+    }
+
+    function setExpanded(open) {
+      wantOpen = open;
+      toggleBtn.textContent = open ? 'Close the box' : 'Open the box';
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      tab.setAttribute('aria-label', open ? 'Close the box' : 'Pull the ribbon to open the box');
+    }
+
+    function hideProduct() {
+      clearTimeout(timer);
+      root.classList.remove('is-info', 'is-open');
+      info.inert = true;
+    }
+
+    function open() {
+      setExpanded(true);
+      springTo(MAX, function () {
+        root.classList.add('is-open');
+        timer = setTimeout(function () {
+          root.classList.add('is-info');
+          info.inert = false;
+        }, reduce ? 0 : 850);
+      });
+    }
+
+    function close() {
+      setExpanded(false);
+      var wasOut = root.classList.contains('is-open');
+      hideProduct();
+      timer = setTimeout(function () { springTo(0); }, wasOut && !reduce ? 450 : 0);
+    }
+
+    function toggle() { if (wantOpen) close(); else open(); }
+
+    tab.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      vel = 0;
+      drag = { y: e.clientY, a: angle, moved: false };
+      tab.setPointerCapture(e.pointerId);
+    });
+
+    tab.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dy = drag.y - e.clientY;
+      if (Math.abs(dy) > 4) drag.moved = true;
+      if (!drag.moved) return;
+      if (root.classList.contains('is-open')) hideProduct();
+      var x = drag.a + dy * 0.55;
+      if (x > MAX) x = MAX + (x - MAX) * 0.15;
+      setAngle(Math.max(0, x));
+    });
+
+    function release() {
+      if (!drag) return;
+      var moved = drag.moved;
+      drag = null;
+      if (!moved) return;
+      suppressClick = true;
+      if (angle > THRESHOLD) open(); else close();
+    }
+
+    tab.addEventListener('pointerup', release);
+    tab.addEventListener('pointercancel', release);
+    tab.addEventListener('click', function () {
+      if (suppressClick) { suppressClick = false; return; }
+      toggle();
+    });
+    toggleBtn.addEventListener('click', toggle);
+
+    setAngle(0);
+  })();
+</script>
 
 </body>
 </html>

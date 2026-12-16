@@ -20,7 +20,7 @@
   --grey:    #6e6e73;
   --hair:    rgba(0, 0, 0, 0.1);
 
-  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Times New Roman', Times, serif;
 }
 
 /* ── Page themes (saturated versions of the original per-page palettes) ──
@@ -412,8 +412,28 @@ body.site main a.btn { color: #fff; }
   border-radius: 28px;
   overflow: hidden;
   background:
-    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px) 0 0 / 22px 22px,
-    radial-gradient(ellipse at 50% 88%, #0E5A44 0%, #063D2E 48%, #021A13 100%);
+    /* HUD corner brackets */
+    linear-gradient(rgba(var(--holo), 0.55), rgba(var(--holo), 0.55)) 18px 18px / 22px 1px no-repeat,
+    linear-gradient(rgba(var(--holo), 0.55), rgba(var(--holo), 0.55)) 18px 18px / 1px 22px no-repeat,
+    linear-gradient(rgba(var(--holo), 0.55), rgba(var(--holo), 0.55)) calc(100% - 18px) 18px / 22px 1px no-repeat,
+    linear-gradient(rgba(var(--holo), 0.55), rgba(var(--holo), 0.55)) calc(100% - 18px) 18px / 1px 22px no-repeat,
+    linear-gradient(rgba(var(--holo), 0.55), rgba(var(--holo), 0.55)) 18px calc(100% - 18px) / 22px 1px no-repeat,
+    linear-gradient(rgba(var(--holo), 0.55), rgba(var(--holo), 0.55)) 18px calc(100% - 18px) / 1px 22px no-repeat,
+    linear-gradient(rgba(var(--holo), 0.55), rgba(var(--holo), 0.55)) calc(100% - 18px) calc(100% - 18px) / 22px 1px no-repeat,
+    linear-gradient(rgba(var(--holo), 0.55), rgba(var(--holo), 0.55)) calc(100% - 18px) calc(100% - 18px) / 1px 22px no-repeat,
+    /* star field */
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 28% 42%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 41% 12%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 63% 30%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 78% 16%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1px 1px at 88% 44%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 6% 56%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 94% 64%, rgba(255, 255, 255, 0.35), transparent),
+    /* glow + deep space */
+    radial-gradient(ellipse 60% 45% at 50% 92%, rgba(var(--holo), 0.22), transparent 70%),
+    radial-gradient(ellipse at 50% 0%, #0A2A3A 0%, transparent 60%),
+    linear-gradient(to bottom, #020A12 0%, #04161C 55%, #062A26 100%);
   box-shadow: 0 30px 60px -30px rgba(6, 61, 46, 0.6);
 }
 
@@ -432,6 +452,29 @@ body.site main a.btn { color: #fff; }
 }
 
 .site .holo.is-open .holo-scene::before { opacity: 0; }
+
+.site .holo-scene::after {               /* perspective grid floor */
+  content: '';
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  bottom: 0;
+  height: 46%;
+  background-image:
+    linear-gradient(rgba(var(--holo), 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--holo), 0.28) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center bottom;
+  transform: perspective(360px) rotateX(62deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+          mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+  pointer-events: none;
+}
+
+.site .holo-device,
+.site .holo-beam,
+.site .holo-display { z-index: 1; }
 
 /* device */
 .site .holo-device {
@@ -691,7 +734,6 @@ body.site main a.btn { color: #fff; }
 .site .holo.is-display .holo-opt:nth-child(4) { transition-delay: 0.75s, 0.75s, 0s, 0s, 0s; }
 
 .site .holo-n {
-  grid-row: span 2;
   font-size: 26px;
   font-weight: 700;
   line-height: 1;
@@ -699,8 +741,7 @@ body.site main a.btn { color: #fff; }
   color: rgb(var(--holo));
 }
 
-.site .holo-opt b     { font-size: 15px; font-weight: 600; }
-.site .holo-opt small { font-size: 12px; line-height: 1.4; color: rgba(234, 255, 246, 0.65); }
+.site .holo-opt b { font-size: 17px; font-weight: 700; }
 
 .site .holo-opt:hover {
   background: rgba(var(--holo), 0.14);
@@ -849,7 +890,7 @@ body.site main a.btn { color: #fff; }
   .site .holo-panel { padding: 14px; }
   .site .holo-opt { display: block; padding: 12px; }
   .site .holo-n { display: block; margin-bottom: 6px; font-size: 22px; }
-  .site .holo-opt b, .site .holo-opt small { display: block; }
+  .site .holo-opt b { display: block; }
 }
 
 @media (max-width: 400px) {
