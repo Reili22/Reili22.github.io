@@ -1098,21 +1098,9 @@ body.page-home .numbers b,
 body.page-pubs .pub-id { font-weight: 700; }
 
 /* ── EDITORIAL MONOCHROME (Home / Publications / Research) ─────────────────
-   Off-white paper, black ink, hairlines and orbital line work in the
-   background, serif capitals for headings, numbered section labels.        */
+   Serif capitals for headings, numbered section labels, monochrome status
+   labels and a greyscale chip and hologram.                                */
 body.page-home, body.page-pubs, body.page-research { counter-reset: sec; }
-
-body.page-home::before,
-body.page-pubs::before,
-body.page-research::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: url(ornament.svg) center / cover no-repeat;
-  opacity: 0.9;
-  pointer-events: none;
-}
 
 body.page-home .title,
 body.page-pubs .title,
@@ -1220,6 +1208,106 @@ body.page-pubs .holo-opt.is-active { background: rgba(255, 255, 255, 0.14); box-
 .site .project.z-flip .project-head { grid-column: 2; text-align: right; }
 .site .project.z-flip .project-body,
 .site .project.z-flip .stack { grid-column: 1; }
+
+/* ── BRUTALISM (Home / Publications / Research) ─────────────────────────────
+   Flat page colour, heavy capitals, 3px black rules, hard offset shadows,
+   one clashing accent per page. Builds on the editorial rules above.       */
+body.page-home     { --page: #CFE3FF; --acid: #FFE600; }
+body.page-pubs     { --page: #CFE5BC; --acid: #FF8AD8; }
+body.page-research { --page: #FFF0A0; --acid: #7FD3FF; }
+body.page-home, body.page-pubs, body.page-research {
+  --ink: #111; --theme: #111; --hair: #111; --grey: #111;
+  --line: 3px solid #111; --hard: 8px 8px 0 #111;
+}
+
+/* sections: thick rules instead of hairlines */
+body.page-home section.band + section.band,
+body.page-pubs section.band + section.band,
+body.page-research section.band + section.band,
+body.page-home .relay-zone + section.band { border-top: var(--line); }
+body.page-home section.band, body.page-pubs section.band, body.page-research section.band { padding: 104px 0; }
+
+/* type: heavy capitals */
+body.page-home .title, body.page-pubs .title, body.page-research .title,
+body.page-home .hero h1, body.page-pubs .hero h1, body.page-research .hero h1,
+body.page-research .project-head h2 {
+  font-weight: 900; letter-spacing: -0.03em; line-height: 0.9;
+}
+body.page-home .hero h1, body.page-pubs .hero h1, body.page-research .hero h1 { font-size: clamp(64px, 11vw, 150px); }
+body.page-home .title, body.page-pubs .title, body.page-research .title { font-size: clamp(40px, 6vw, 80px); }
+body.page-home .z-row .title, body.page-pubs .z-row .title { font-size: clamp(34px, 4.4vw, 56px); }
+body.page-research .project-head h2 { font-size: clamp(28px, 3.4vw, 42px); text-transform: uppercase; }
+body.page-home .title::before, body.page-pubs .title::before, body.page-research .title::before {
+  display: inline-block; padding: 3px 8px; background: #111; color: var(--acid);
+  font-size: 14px; font-weight: 700; letter-spacing: 0.1em; line-height: 1.4; margin-bottom: 16px;
+}
+body.page-home .kicker, body.page-pubs .kicker, body.page-research .kicker {
+  display: inline-block; padding: 4px 10px; background: #111; color: var(--acid);
+  font-size: 14px; font-weight: 700; letter-spacing: 0.12em;
+}
+body.page-home .kicker::after, body.page-pubs .kicker::after, body.page-research .kicker::after { display: none; }
+body.page-home .hero .sub { font-weight: 900; }
+body.page-home .hero .sub span { font-style: normal; background: var(--acid); padding: 0 6px; box-shadow: 3px 3px 0 #111; }
+body.page-home .hero .body, body.page-pubs .page-intro, body.page-research .page-intro { color: #111; }
+
+/* buttons */
+body.page-home .btn, body.page-pubs .holo-start {
+  border-radius: 0; border: var(--line); background: var(--acid); color: #111 !important;
+  box-shadow: 5px 5px 0 #111; font-weight: 700;
+}
+body.page-home .btn:hover, body.page-pubs .holo-start:hover { background: color-mix(in srgb, var(--acid) 92%, #000); box-shadow: 7px 7px 0 #111; }
+body.page-pubs .holo-start kbd { border-color: #111; }
+body.page-home .more { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
+/* home blocks */
+body.page-home .relay-chip { filter: drop-shadow(10px 10px 0 #111); }
+body.page-home .numbers > div { padding: 18px 20px; border: var(--line); background: #fff; box-shadow: 6px 6px 0 #111; }
+body.page-home .numbers b { font-weight: 900; font-size: clamp(56px, 7vw, 88px); }
+body.page-home .numbers span, body.page-home .cols h3 { font-weight: 700; color: #111; }
+body.page-home .cols h3 { display: inline-block; padding: 3px 8px; background: #111; color: var(--acid); border: 0; }
+body.page-home .plain li { border-bottom: 2px solid #111; font-weight: 700; }
+body.page-home .entry { border: var(--line); background: #fff; padding: 18px 20px; margin-bottom: 18px; box-shadow: 6px 6px 0 #111; }
+body.page-home .entry-role { color: #111; font-weight: 700; text-decoration: underline; text-decoration-color: var(--acid); text-decoration-thickness: 4px; }
+body.page-home .entry-meta, body.page-home .entry p { color: #111; }
+body.page-home .skills > div { padding: 22px 16px; border: var(--line); background: #fff; box-shadow: 6px 6px 0 #111; }
+body.page-home .skills span { color: #111; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; font-size: 12px; }
+body.page-home .skills b { font-weight: 900; }
+
+/* publication cards */
+body.page-home .pubs, body.page-pubs .pubs { border-top: 0; }
+body.page-home .pub, body.page-pubs .pub {
+  border: var(--line); background: #fff; padding: 22px 22px; margin-bottom: 20px; box-shadow: 6px 6px 0 #111;
+}
+body.page-home .pub h3, body.page-pubs .pub h3 { font-weight: 900; }
+body.page-home .pub-id, body.page-pubs .pub-id { font-weight: 900; font-size: 22px; letter-spacing: 0; }
+body.page-home .pub-meta, body.page-pubs .pub-meta, body.page-pubs .pub-abstract { color: #111; }
+body.page-home .st, body.page-pubs .st { padding: 2px 7px; background: #111; color: var(--acid); font-style: normal; font-weight: 700; }
+body.page-home .st-review, body.page-pubs .st-review { background: #fff; color: #111; outline: 2px solid #111; outline-offset: -2px; }
+
+/* hologram stage framed like a hard card */
+body.page-pubs .holo-scene { border: var(--line); box-shadow: var(--hard); }
+
+/* research */
+body.page-research .project-body { padding: 22px 24px; border: var(--line); background: #fff; box-shadow: 6px 6px 0 #111; }
+body.page-research .stack { padding: 8px 12px; background: #111; color: var(--acid); font-weight: 700; line-height: 1.7; }
+body.page-research .project-head .from { color: #111; font-weight: 700; }
+body.page-research section.vision { background: #111; color: #fff; border-top: var(--line); }
+body.page-research .vision .title { color: #fff; }
+body.page-research .vision .title::before { background: var(--acid); color: #111; }
+body.page-research .vision strong { color: #111; background: var(--acid); padding: 0 4px; }
+
+/* footer as a solid black strip */
+body.page-home footer, body.page-pubs footer, body.page-research footer { background: #111; color: #fff; border-top: var(--line); }
+body.page-home footer a, body.page-pubs footer a, body.page-research footer a { color: var(--acid); }
+
+/* number label sits on its own line above the heading, aligned with it */
+body.page-home .title::before, body.page-pubs .title::before, body.page-research .title::before { display: table; margin: 0 auto 16px; }
+body.page-home .relay-ch .title::before,
+body.page-home .z-row:not(.z-flip) .title::before,
+body.page-pubs .z-row:not(.z-flip) .title::before { margin-left: 0; }
+body.page-home .z-row.z-flip .title::before,
+body.page-pubs .z-row.z-flip .title::before { margin-right: 0; }
+body.page-home .z-row .title, body.page-pubs .z-row .title { font-size: clamp(26px, 2.9vw, 38px); overflow-wrap: normal; }
 
 /* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
 @media (max-width: 760px) {
