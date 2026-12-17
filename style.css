@@ -1353,3 +1353,22 @@ body.page-home .z-row .title, body.page-pubs .z-row .title { font-size: clamp(26
   nav { justify-content: center; }
   .nav-links a { padding: 0 8px; }
 }
+
+/* ── FRAMED PAGE ───────────────────────────────────────────────────────────
+   Main content and footer sit in a bordered, max-width frame with a hard
+   shadow; a dot grid fills the space outside. Nav and capsule float above. */
+body.site { padding: 84px 28px 96px; background-color: var(--page);
+  background-image: radial-gradient(rgba(17, 17, 17, 0.22) 1.2px, transparent 1.4px); background-size: 18px 18px; }
+.frame {
+  max-width: 1240px; margin: 0 auto;
+  border: 3px solid #111; background: var(--page);
+  box-shadow: 14px 14px 0 #111;
+  overflow: clip;
+}
+.frame > footer { border-top: 3px solid #111; padding-bottom: 28px; }
+.frame section.hero, .frame .life-head { padding-top: 88px; }
+.frame section.hero-split { min-height: calc(100vh - 180px); }
+@media (max-width: 760px) {
+  body.site { padding: 76px 10px 80px; }
+  .frame { box-shadow: 6px 6px 0 #111; }
+}
