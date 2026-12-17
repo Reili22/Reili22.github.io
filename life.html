@@ -224,7 +224,17 @@
     .swatches li { border: var(--line); border-radius: 0; box-shadow: 4px 4px 0 #111; }
     .swatches i { border-radius: 0; width: 20px; height: 20px; box-shadow: inset 0 0 0 2px #111; }
 
-    .unbox-info { border: var(--line); border-radius: 0; box-shadow: var(--hard); text-align: left; }
+    .unbox-info { position: relative; border: var(--line); border-radius: 0; box-shadow: var(--hard); text-align: left; }
+    .unbox-close {
+      position: absolute; top: -18px; right: -18px; display: grid; place-items: center;
+      width: 40px; height: 40px; border: var(--line); background: var(--acid); color: #111; cursor: pointer;
+      box-shadow: 3px 3px 0 #111;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out;
+    }
+    .unbox-close svg { width: 18px; height: 18px; }
+    .unbox-close:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--acid) 92%, #000); box-shadow: 5px 5px 0 #111; }
+    .unbox-close:focus-visible { outline: 3px solid var(--theme); outline-offset: 3px; }
+    @media (max-width: 760px) { .unbox-close { top: 8px; right: 8px; } }
     .unbox-info h3 { text-transform: uppercase; font-weight: 900; }
     .unbox-links { justify-content: flex-start; }
     .site main .unbox-links a, .unbox-toggle { border-radius: 0; border: var(--line); color: #111; background: #fff; text-transform: uppercase; letter-spacing: 0.06em; box-shadow: 4px 4px 0 #111; }
@@ -381,6 +391,7 @@
         </div>
       </div>
       <div class="unbox-info" id="unbox-info" inert>
+        <button class="unbox-close" type="button" aria-label="Close the box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h3>All Colored</h3>
         <ul>
           <li>Polymer clay, UV resin, and resin clay</li>
@@ -620,6 +631,13 @@
       toggle();
     });
     toggleBtn.addEventListener('click', toggle);
+    root.querySelector('.unbox-close').addEventListener('click', function () {
+      close();
+      toggleBtn.focus({ preventScroll: true });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && wantOpen) { close(); toggleBtn.focus({ preventScroll: true }); }
+    });
 
     setAngle(0);
   })();
