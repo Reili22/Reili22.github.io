@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Life — Rei Li</title>
   <meta name="description" content="Food miniatures handmade from polymer clay, UV resin, and resin clay by Rei Li." />
-  <link rel="stylesheet" href="style.css?v=20261219" />
+  <link rel="stylesheet" href="style.css?v=20261222" />
   <style>
     /* ── Life page: light pink, solid content, Times New Roman throughout ── */
     .life-head { padding: 112px 0 36px; text-align: center; }
@@ -186,6 +186,77 @@
       .product, .unbox-info { transition: none; }
       .gallery-photo:hover, .car-btn:hover, .car-arrow:hover, .unbox-links a:hover, .unbox-toggle:hover, .tab:hover { transform: none; }
     }
+
+    /* ══ BRUTALISM ═══════════════════════════════════════════════════════════
+       Heavy black type, 3px black rules, hard offset shadows, flat colour
+       blocks (pink base, acid yellow accent). Interactions are unchanged.   */
+    body.page-life { --ink: #111; --line: 3px solid #111; --hard: 8px 8px 0 #111; --acid: #FFE600; --page: #FFD6E7; --band: #FFF; --theme: #E0006F; }
+    .life-head { padding: 120px 0 48px; text-align: left; border-bottom: var(--line); }
+    .life-head .wrap { max-width: 1080px; }
+    .life-head h1 { font-size: clamp(56px, 11vw, 148px); font-weight: 900; line-height: 0.86; letter-spacing: -0.03em; text-transform: uppercase; }
+    .life-head p { margin: 24px 0 0; max-width: 560px; font-size: 20px; }
+    .site .kicker { display: inline-block; padding: 4px 10px; background: #111; color: var(--acid); font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .kicker.center { display: table; margin: 0 0 18px; }
+    .site .life-band .title, .site.page-life .title {
+      text-align: left; font-size: clamp(44px, 7vw, 96px); font-weight: 900; line-height: 0.9;
+      letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 36px;
+    }
+    .site section.life-band { padding: 96px 0; border-top: var(--line); }
+    .site section.life-band.tint { background: #fff; }
+    .life-lead { margin: 0; text-align: left; max-width: 640px; font-size: 20px; }
+
+    .carousel { margin-top: 48px; margin-bottom: 72px; }
+    .unbox .gallery-note { text-align: center; }
+    .car-track { border: var(--line); border-radius: 0; box-shadow: var(--hard); }
+    .car-caption h2 { text-transform: uppercase; font-weight: 900; letter-spacing: -0.01em; }
+    .site main a.car-btn { border-radius: 0; border: var(--line); background: var(--acid); color: #111; text-transform: uppercase; letter-spacing: 0.06em; box-shadow: 4px 4px 0 #111; }
+    .site main a.car-btn:hover { background: color-mix(in srgb, var(--acid) 92%, #000); box-shadow: 6px 6px 0 #111; }
+    .car-arrow { border: 2px solid #111; }
+    .car-count { border-radius: 0; background: #111; color: var(--acid); }
+
+    .story-grid { max-width: none; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+    .story-grid p { font-size: 20px; }
+    .stat-card { border: var(--line); border-radius: 0; background: var(--acid); box-shadow: var(--hard); text-align: left; padding: 32px; }
+    .stat-card b { font-size: clamp(64px, 8vw, 104px); font-weight: 900; color: #111; letter-spacing: -0.03em; }
+    .stat-card span { font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .swatches { justify-content: flex-start; margin: 28px 0 0; }
+    .swatches li { border: var(--line); border-radius: 0; box-shadow: 4px 4px 0 #111; }
+    .swatches i { border-radius: 0; width: 20px; height: 20px; box-shadow: inset 0 0 0 2px #111; }
+
+    .unbox-info { border: var(--line); border-radius: 0; box-shadow: var(--hard); text-align: left; }
+    .unbox-info h3 { text-transform: uppercase; font-weight: 900; }
+    .unbox-links { justify-content: flex-start; }
+    .site main .unbox-links a, .unbox-toggle { border-radius: 0; border: var(--line); color: #111; background: #fff; text-transform: uppercase; letter-spacing: 0.06em; box-shadow: 4px 4px 0 #111; }
+    .site main .unbox-links a:first-child { background: var(--acid); color: #111; }
+    .site main .unbox-links a:first-child:hover { background: color-mix(in srgb, var(--acid) 92%, #000); }
+    .unbox-toggle:hover, .site main .unbox-links a:hover { box-shadow: 6px 6px 0 #111; }
+
+    .feature { max-width: none; }
+    .feature + .feature { margin-top: 96px; }
+    .feature-media { border: var(--line); border-radius: 0; box-shadow: var(--hard); padding: 0; background: #111; }
+    .feature-pair { gap: 3px; }
+    .gallery-photo { border-radius: 0; }
+    .feature-text h3 { font-size: clamp(32px, 4vw, 52px); font-weight: 900; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.02em; }
+    .feature-text p { font-size: 19px; }
+    .feature-text h3::before { content: ''; display: block; width: 64px; height: 10px; margin-bottom: 18px; background: var(--theme); }
+
+    .gallery-grid { gap: 28px; }
+    .gallery-card { border: var(--line); border-radius: 0; box-shadow: var(--hard); padding: 0 0 18px; }
+    .gallery-card .gallery-photo { border-bottom: var(--line); }
+    .gallery-card figcaption { padding: 0 16px; }
+    .gallery-card figcaption strong { text-transform: uppercase; font-weight: 900; font-size: 22px; letter-spacing: -0.01em; }
+    .gallery-photo:hover { box-shadow: none; }
+    .gallery-card:has(.gallery-photo:hover) { transform: translateY(-2px); box-shadow: 11px 11px 0 #111; }
+    .gallery-card { transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; }
+    .gallery-note { text-align: left; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
+
+    @media (max-width: 760px) {
+      .life-head { padding-top: 96px; }
+      .story-grid { grid-template-columns: 1fr; }
+      .car-track, .stat-card, .feature-media, .gallery-card, .unbox-info { box-shadow: 5px 5px 0 #111; }
+    }
+    @media (prefers-reduced-motion: reduce) { .gallery-card:has(.gallery-photo:hover) { transform: none; } }
   </style>
 </head>
 <body class="site page-life">
@@ -224,8 +295,8 @@
           <figure class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
             <img src="photo/web/coraline.webp" alt="" width="1200" height="876" loading="lazy" decoding="async" />
             <figcaption class="car-caption">
-              <h2>The Other Mother's dinner, in miniature</h2>
-              <p>A Halloween recreation from Coraline.</p>
+              <h2>Coraline’s Halloween dinner, in miniature</h2>
+              <p>The Other Mother’s dinner party, recreated from the film.</p>
               <a class="car-btn" href="#screen">See screen recreations</a>
             </figcaption>
           </figure>
@@ -264,11 +335,11 @@
       <h2 class="title">My Story</h2>
       <div class="story-grid">
         <div>
-          <p>I didn't start out good at this. At first I was simply experimenting and posting my work online. Then I recreated the cupcakes from Barbie's Dreamhouse in clay, and that post took off.</p>
-          <p>I was so happy. That moment kept me going, and I have kept making things ever since. Handmade crafts have become an important part of my life.</p>
-          <p>It isn't only miniatures. I have also tried resin casting, ultra-light clay, and many other crafts, and every one of them brings me joy. Seeing more and more people follow my work gives me a real sense of accomplishment.</p>
+          <p>I didn’t start out good at this. I began from zero, simply experimenting and sharing my work online, one small piece at a time.</p>
+          <p>Today, each of my pieces sells for $300 or more. Getting here from nothing still makes me so happy, and it keeps me making new things. Handmade crafts have become an important part of my life.</p>
+          <p>It isn’t only miniatures. I have also tried resin casting, ultra-light clay, and many other crafts, and every one of them brings me joy.</p>
         </div>
-        <div class="stat-card"><b>3,000+</b><span>likes on my Barbie Dreamhouse cupcakes</span></div>
+        <div class="stat-card"><b>$300+</b><span>per piece, starting from zero</span></div>
       </div>
     </div>
   </section>
@@ -318,7 +389,6 @@
         </ul>
         <p class="unbox-links">
           <a href="photo/web/all-colored.webp">View full size</a>
-          <a href="#screen">See more miniatures</a>
         </p>
       </div>
       <button class="unbox-toggle" type="button" aria-controls="unbox-info" aria-expanded="false">Open the box</button>
