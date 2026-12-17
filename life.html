@@ -267,6 +267,21 @@
       .car-track, .stat-card, .feature-media, .gallery-card, .unbox-info { box-shadow: 5px 5px 0 #111; }
     }
     @media (prefers-reduced-motion: reduce) { .gallery-card:has(.gallery-photo:hover) { transform: none; } }
+
+    /* lightbox for full-size photos */
+    .lightbox { max-width: min(92vw, 1100px); max-height: 92vh; margin: auto; padding: 0; border: var(--line); background: #fff; box-shadow: var(--hard); overflow: visible; }
+    .lightbox::backdrop { background: rgba(17, 17, 17, 0.78); }
+    .lightbox img { display: block; max-width: calc(min(92vw, 1100px) - 6px); max-height: calc(92vh - 70px); width: auto; height: auto; }
+    .lightbox p { padding: 14px 18px; border-top: var(--line); font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #111; }
+    .lightbox-close {
+      position: absolute; top: -20px; right: -20px; display: grid; place-items: center; width: 44px; height: 44px;
+      border: var(--line); background: var(--acid); color: #111; cursor: pointer; box-shadow: 3px 3px 0 #111;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out;
+    }
+    .lightbox-close svg { width: 20px; height: 20px; }
+    .lightbox-close:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--acid) 92%, #000); box-shadow: 5px 5px 0 #111; }
+    .lightbox-close:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    @media (max-width: 760px) { .lightbox-close { top: 8px; right: 8px; } }
   </style>
 </head>
 <body class="site page-life">
@@ -517,6 +532,12 @@
   <a href="#tables">Tables</a>
 </div>
 
+<dialog class="lightbox" id="lightbox" aria-label="Photo">
+  <button class="lightbox-close" type="button" aria-label="Close photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <img alt="" />
+  <p></p>
+</dialog>
+
 <footer>
   Rei Li &nbsp;·&nbsp; Electrical Engineering &nbsp;·&nbsp;
   <a href="https://engineering.nyu.edu/" target="_blank">NYU Tandon School of Engineering</a>
@@ -686,6 +707,44 @@
 </script>
 
 
+
+<script>
+  // Full-size photos open in a lightbox instead of leaving the page.
+  // Close with the x button, Escape, or a click on the dark backdrop.
+  (function () {
+    var box = document.getElementById('lightbox');
+    if (!box || typeof box.showModal !== 'function') return;
+    var img = box.querySelector('img');
+    var cap = box.querySelector('p');
+    var opener = null;
+
+    function titleFor(a) {
+      var card = a.closest('figure, .feature, .unbox');
+      var t = card && card.querySelector('figcaption strong, h3');
+      return t ? t.textContent : '';
+    }
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('main a[href$=".webp"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      opener = a;
+      var inner = a.querySelector('img');
+      img.src = a.getAttribute('href');
+      img.alt = inner ? inner.alt : '';
+      cap.textContent = titleFor(a);
+      cap.hidden = !cap.textContent;
+      box.showModal();
+    });
+
+    box.querySelector('.lightbox-close').addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    box.addEventListener('close', function () {
+      img.removeAttribute('src');
+      if (opener) opener.focus({ preventScroll: true });
+    });
+  })();
+</script>
 
 </body>
 </html>
